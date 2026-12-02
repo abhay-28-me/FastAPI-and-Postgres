@@ -371,7 +371,7 @@ const http = {
   },
   list: (query) => http.request('GET', '/students', { query }),
   get: (id) => http.request('GET', `/student/${encodeURIComponent(id)}`),
-  create: (body) => http.request('POST', '/CreateStudent', { body }),
+  create: (body) => http.request('POST', '/create', { body }),
   update: (id, body) => http.request('PUT', `/UpdateStudent/${encodeURIComponent(id)}`, { body }),
   remove: (id) => http.request('DELETE', `/DeleteStudent/${encodeURIComponent(id)}`),
 };
