@@ -5,6 +5,7 @@ from sqlalchemy.orm import DeclarativeBase , sessionmaker , Session
 from pydantic import BaseModel , Field , EmailStr , field_validator , ConfigDict , computed_field
 from fastapi import HTTPException , FastAPI , Path , Depends , Query 
 from sqlalchemy.exc import IntegrityError
+from fastapi.middleware.cors import CORSMiddleware
 
 """
 Part-1 : Load Database URL from .env file
@@ -118,7 +119,12 @@ def get_db():
 Part-8 : Create the FastAPI app
 """
 app = FastAPI()
-
+app.add_middleware(
+  CORSMiddleware,
+  allow_origins =["*"],
+  allow_headers = ["*"],
+  allow_methods = ["*"],
+)
 """
 Part-9 : GET one student
 """
